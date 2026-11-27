@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCRJ WATCH - Jail Accountability Platform | WV</title>
+    <meta name="description" content="Demanding accountability. Exposing inhumanity at North Central Regional Jail.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+/* WILD & WONDERFUL WEBSITES - Black & White Design System */
+/* Zero bloat. Maximum impact. */
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-800: #262626;
+    --gray-900: #171717;
+    
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* RESET - Aggressive */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+
+/* TYPOGRAPHY - Bold */
+h1,h2,h3,h4{font-family:var(--font-display);text-transform:uppercase;letter-spacing:0.02em;line-height:0.95}
+h1{font-size:clamp(4rem,12vw,10rem);font-weight:900}
+h2{font-size:clamp(2.5rem,6vw,5rem)}
+h3{font-size:clamp(1.5rem,3vw,2.5rem)}
+p{font-size:clamp(1rem,1.5vw,1.25rem);max-width:65ch}
+
+/* LAYOUT - Brutalist */
+.container{width:100%;max-width:1400px;margin:0 auto;padding:0 4vw}
+.grid{display:grid;gap:0}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.flex{display:flex;align-items:center}
+.flex-between{justify-content:space-between}
+
+/* HEADER - Fixed, bold */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--white);border-bottom:2px solid var(--black)}
+.header-inner{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:1.75rem;font-weight:900;letter-spacing:0.05em}
+.logo span{color:var(--white);background:var(--black);padding:0.25rem 0.5rem}
+.nav{display:flex;gap:3rem;font-weight:600;font-size:0.875rem;text-transform:uppercase;letter-spacing:0.05em}
+.nav a{position:relative}
+.nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--black);transition:width 0.3s}
+.nav a:hover::after{width:100%}
+.menu-btn{display:none;font-size:1.5rem}
+
+/* HERO - Full viewport */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--white)}
+.hero-alt{background:var(--black);color:var(--white)}
+.hero-content{position:relative;z-index:2}
+.hero-label{font-family:var(--font-display);font-size:1rem;letter-spacing:0.2em;margin-bottom:2rem;text-transform:uppercase}
+.hero h1{margin-bottom:2rem}
+.hero p{font-size:1.25rem;margin-bottom:3rem;max-width:50ch}
+
+/* BUTTONS - Sharp */
+.btn{display:inline-flex;align-items:center;gap:1rem;padding:1rem 2.5rem;background:var(--black);color:var(--white);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;font-size:0.875rem;transition:all 0.2s;border:2px solid var(--black)}
+.btn:hover{background:var(--white);color:var(--black)}
+.btn-white{background:var(--white);color:var(--black);border-color:var(--white)}
+.btn-white:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.btn-outline{background:transparent;color:var(--black)}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+
+/* SECTIONS - High contrast */
+.section{padding:8rem 0}
+.section-black{background:var(--black);color:var(--white)}
+.section-gray{background:var(--gray-100)}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;border-bottom:2px solid currentColor;padding-bottom:2rem}
+
+/* CARDS - Minimal */
+.card{border:2px solid var(--black);padding:2rem;transition:transform 0.2s,box-shadow 0.2s;background:var(--white)}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--black)}
+.card-black{background:var(--black);color:var(--white);border-color:var(--white)}
+.card-black:hover{box-shadow:8px 8px 0 var(--white)}
+.card h3{margin-bottom:1rem}
+
+/* IMAGES - Hard edges */
+.img-frame{border:2px solid var(--black);overflow:hidden}
+.img-frame img{transition:transform 0.5s}
+.img-frame:hover img{transform:scale(1.05)}
+
+/* VIDEO - Full bleed */
+.video-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.2)}
+.video-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5)}
+
+/* STATS - Big numbers */
+.stat-number{font-family:var(--font-display);font-size:clamp(4rem,10vw,8rem);line-height:1}
+.stat-label{font-size:0.875rem;text-transform:uppercase;letter-spacing:0.1em;margin-top:0.5rem}
+
+/* FOOTER - Heavy */
+.footer{background:var(--black);color:var(--white);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer h4{font-family:var(--font-display);font-size:1.25rem;margin-bottom:1.5rem}
+.footer a{color:var(--gray-200);display:block;margin-bottom:0.75rem;font-size:0.875rem;transition:color 0.2s}
+.footer a:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--gray-800);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em}
+
+/* MARQUEE */
+.marquee{overflow:hidden;white-space:nowrap;border-top:2px solid var(--black);border-bottom:2px solid var(--black);padding:1rem 0;background:var(--black);color:var(--white)}
+.marquee-content{display:inline-block;animation:marquee 20s linear infinite;font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;letter-spacing:0.1em}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* GLITCH EFFECT */
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before{left:2px;text-shadow:-2px 0 red;clip:rect(24px,550px,90px,0);animation:glitch-anim-2 3s infinite linear alternate-reverse}
+.glitch::after{left:-2px;text-shadow:-2px 0 blue;clip:rect(85px,550px,140px,0);animation:glitch-anim 2.5s infinite linear alternate-reverse}
+@keyframes glitch-anim{0%{clip:rect(10px,9999px,85px,0)}20%{clip:rect(63px,9999px,130px,0)}40%{clip:rect(25px,9999px,145px,0)}60%{clip:rect(89px,9999px,55px,0)}80%{clip:rect(45px,9999px,99px,0)}100%{clip:rect(12px,9999px,120px,0)}}
+@keyframes glitch-anim-2{0%{clip:rect(65px,9999px,99px,0)}20%{clip:rect(15px,9999px,45px,0)}40%{clip:rect(85px,9999px,120px,0)}60%{clip:rect(35px,9999px,75px,0)}80%{clip:rect(95px,9999px,140px,0)}100%{clip:rect(5px,9999px,60px,0)}}
+
+/* SCROLLBAR - Minimal */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--gray-100)}
+::-webkit-scrollbar-thumb{background:var(--black)}
+
+/* MOBILE */
+@media(max-width:768px){
+.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--white);flex-direction:column;padding:2rem;border-bottom:2px solid var(--black)}
+.nav.active{display:flex}
+.menu-btn{display:block}
+.grid-2,.grid-3{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr;gap:2rem}
+.section{padding:4rem 0}
+}
+
+/* PRINT */
+@media print{*{background:transparent!important;color:black!important;box-shadow:none!important}}
+
+/* SELECTION */
+::selection{background:var(--black);color:var(--white)}
+</style>
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">NCRJ<span>WATCH</span></a>
+            <nav class="nav" id="nav">
+                <a href="/crisis">Crisis</a>
+                <a href="/cases">Cases</a>
+                <a href="/report">Report</a>
+            </nav>
+            <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('active')">☰</button>
+        </div>
+    </header>
+    
+    <section class="hero hero-alt" style="padding-top:70px">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">North Central Regional Jail</p>
+                <h1>DEMANDING</h1>
+                <h1 style="color:transparent;-webkit-text-stroke:2px white">ACCOUNTABILITY</h1>
+                <p style="margin-top:3rem;max-width:50ch;opacity:0.9">Exposing overcrowding, tracking ICE detention contracts, and honoring those lost to a system that prioritizes profit over people.</p>
+                <div style="display:flex;gap:1rem;margin-top:3rem;flex-wrap:wrap">
+                    <a href="/crisis" class="btn btn-white">View The Data →</a>
+                    <a href="/report" class="btn btn-outline" style="border-color:white;color:white">Report a Story →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-4" style="text-align:center">
+                <div>
+                    <div class="stat-number">146%</div>
+                    <div class="stat-label">Over Capacity</div>
+                </div>
+                <div>
+                    <div class="stat-number">19+</div>
+                    <div class="stat-label">Deaths Since 2020</div>
+                </div>
+                <div>
+                    <div class="stat-number">73</div>
+                    <div class="stat-label">ICE Detainees</div>
+                </div>
+                <div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Federal Cases</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-gray">
+        <div class="container">
+            <h2 style="text-align:center;margin-bottom:4rem">Take Action</h2>
+            <div class="grid grid-3">
+                <div class="card" style="text-align:center">
+                    <div style="font-size:4rem;margin-bottom:1rem">📊</div>
+                    <h3>THE CRISIS</h3>
+                    <p>View live data on conditions, incidents, and statistics.</p>
+                    <a href="/crisis" class="btn" style="margin-top:1.5rem;width:100%">View Data →</a>
+                </div>
+                <div class="card" style="text-align:center">
+                    <div style="font-size:4rem;margin-bottom:1rem">⚖️</div>
+                    <h3>FEDERAL CASES</h3>
+                    <p>Explore ongoing litigation and legal documentation.</p>
+                    <a href="/cases" class="btn" style="margin-top:1.5rem;width:100%">View Cases →</a>
+                </div>
+                <div class="card" style="text-align:center">
+                    <div style="font-size:4rem;margin-bottom:1rem">📝</div>
+                    <h3>REPORT STORY</h3>
+                    <p>Share information about conditions anonymously.</p>
+                    <a href="/report" class="btn" style="margin-top:1.5rem;width:100%">Report →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>NCRJ WATCH</h4>
+                    <p style="color:#999;margin-top:1rem">Demanding accountability. Exposing inhumanity.</p>
+                </div>
+                <div>
+                    <h4>Navigation</h4>
+                    <a href="/">Home</a>
+                    <a href="/crisis">The Crisis</a>
+                    <a href="/cases">Federal Cases</a>
+                    <a href="/report">Report</a>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <a href="#">ACLU WV</a>
+                    <a href="#">WV Division of Corrections</a>
+                    <a href="#">Federal Court Records</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <a href="mailto:info@ncrjwatch.org">info@ncrjwatch.org</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NCRJ WATCH</p>
+                <p>Justice for All</p>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
